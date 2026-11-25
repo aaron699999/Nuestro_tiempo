@@ -283,6 +283,23 @@ canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .lector-card.tema-cincomeses .lector-deco-top{animation:latido 1.8s ease-in-out infinite;}
 .lector-card.tema-cincomeses .lector-sep::before,.lector-card.tema-cincomeses .lector-sep::after{background:rgba(190,140,40,0.38);}
 .lector-card.tema-cincomeses .lector-cerrar{background:rgba(190,140,40,0.12);border-color:rgba(190,140,40,0.4);color:#3a2410;}
+
+/* ══ TEMA RECUERDOS ══ */
+.carta-item.tema-recuerdos{background:rgba(255,150,190,0.08);border:1px solid rgba(255,170,200,0.34);}
+.carta-item.tema-recuerdos .carta-fecha{color:#ffb3cf;}
+.carta-item.tema-recuerdos .carta-estado{color:rgba(255,185,210,0.6);}
+.lector-card.tema-recuerdos{
+  background:linear-gradient(165deg,#fcf0f4,#f2dfe8);
+  border:2px solid rgba(200,110,150,0.4);
+  position:relative;padding-top:46px;
+}
+.lector-card.tema-recuerdos .lector-fecha{color:#a04a72;}
+.lector-card.tema-recuerdos .lector-sub{color:#a85a80;}
+.lector-card.tema-recuerdos .lector-texto{color:#3a1f2c;}
+.lector-card.tema-recuerdos .lector-sello{border-color:rgba(170,80,120,0.55);color:rgba(150,60,105,0.8);}
+.lector-card.tema-recuerdos .lector-sep{color:rgba(170,80,120,0.65);}
+.lector-card.tema-recuerdos .lector-sep::before,.lector-card.tema-recuerdos .lector-sep::after{background:rgba(170,80,120,0.3);}
+.lector-card.tema-recuerdos .lector-cerrar{background:rgba(170,80,120,0.1);border-color:rgba(170,80,120,0.32);color:#3a1f2c;}
 </style>
 </head>
 <body>
@@ -357,8 +374,8 @@ var CARTAS = [
     "fecha_label": "25 de Noviembre",
     "subtitulo": "Bratislava",
     "especial": false,
-    "texto": "Esta carta todavía no está escrita — la estamos preparando con mucho cariño. Volvé a abrirla pronto 💙",
-    "tema": "bratislava"
+    "texto": "Hola, mi vida. Qué bello es nuestro amor. Ver mi galería y ver lo mucho que nos amamos es uno de mis pasatiempos favoritos. No necesito redes sociales para divertirme y reír: tengo tantos recuerdos con mi novia que atesoro, y son míos, tuyos, nuestros, solo de nosotros.\n\nQué feliz me siento, vidita, de amarnos tanto. Y también porque después de esta carta solo quedarán dos más para tu regreso, mi amor. Te extraño tanto, mi vida; te extraño con todo mi ser. Mi alma necesita sentirte cerca y que me acaricies.\n\nEstos días han sido muy bonitos, con mucho tiempo dedicado solo a nosotros. Siento que hemos conectado de una forma que antes no lográbamos: compartimos absolutamente toda nuestra rutina. Mi rutina ya no solo la sabés, sino que la ves; sos parte de algo que antes no pasaba. Nos miramos con nuestras caras de sueño, despertamos somnolientos, mi amorcito y yo nos declaramos amor apenas despertamos, nos amamos hasta dormir y volvemos a empezar, día a día. Nos demostramos tanto amor.\n\nMi amorcito, mi princesita, mi niña bonita, mi tesorito, mi cielito, mi solcito, mi regalito: lo sos todo para mi vida, vida mía. Mi toooooditooooo liiiinda, te amo tanto, mi amada novia ❤️\n\nNunca está de más decirte lo orgulloso que estoy de vos y de todo lo que hacés y hiciste. Me siento muy orgulloso de que te tomen en cuenta para asumir un proyecto de competencia internacional de arquitectura. Estoy tan orgulloso de que ya te vayas a graduar por excelencia. Estoy tan feliz y emocionado de verte hacerte como mujer sola; cuánto has avanzado.\n\nEste no solo ha sido un viaje de sueño para mi amorcito, sino un viaje de redescubrimiento, en el que mi novia no solo cambió su manera de mirar las cosas, como las compras sencillas y cotidianas del día a día, sino que también aprendió a hacerlas: a pensar en su futuro, a no comprar con impulsividad, a pensar en no gastar, a pensar en cocinarse. Mi amor, te hiciste independiente. Es un gran logro del que estoy y estaré muy orgulloso. Hasta ahora me sigue pareciendo fascinante que mi novia haya aprendido a estar sola en su departamento y a hacer cosas sola; era impensable para mi amorcito. De verdad, mi amorcito, es increíble todo lo que estás logrando.\n\nMua, te mando muchos besitos en toda tu carita, labios, cuello, brazos, abdomen, piernitas y tus piecitos tan lindos. Estoy muy, muy orgulloso de mi novia. No sé qué cosas más hará mi novia en el futuro, pero al menos sé que mi novia cada vez más se atreve a viajar más lejos, a andar hasta más tarde. Mi novia, una fuera de serie. Gracias a Dios porque mi amorcito no está sola en su viaje.\n\nHasta que nos volvamos a encontrar, mi amor, ya solo faltan dos semanas y media ❤️",
+    "tema": "recuerdos"
   },
   {
     "fecha_iso": "2026-12-02T00:00:00-04:00",
@@ -413,6 +430,13 @@ var TEMAS = {
     sello: 'CINCO MESES<br>20 · NOV 💙',
     sep: '💙',
     confeti: ['💙','✨','💕','🌟','💎']
+  },
+  recuerdos: {
+    icono: '📸',
+    top: ['📸','🌅','🎓','🌙'],
+    bottom: '📸 ✦ 🌅 ✦ 🎓 ✦ 🌙',
+    sello: 'FALTAN<br>2 CARTAS 💌',
+    sep: '✦'
   }
 };
 
