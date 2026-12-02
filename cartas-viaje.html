@@ -300,6 +300,24 @@ canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .lector-card.tema-recuerdos .lector-sep{color:rgba(170,80,120,0.65);}
 .lector-card.tema-recuerdos .lector-sep::before,.lector-card.tema-recuerdos .lector-sep::after{background:rgba(170,80,120,0.3);}
 .lector-card.tema-recuerdos .lector-cerrar{background:rgba(170,80,120,0.1);border-color:rgba(170,80,120,0.32);color:#3a1f2c;}
+
+/* ══ TEMA PENÚLTIMA ══ */
+.carta-item.tema-penultima{background:rgba(220,90,110,0.08);border:1px solid rgba(235,120,140,0.34);}
+.carta-item.tema-penultima .carta-fecha{color:#ff9fb0;}
+.carta-item.tema-penultima .carta-estado{color:rgba(255,170,185,0.6);}
+.lector-card.tema-penultima{
+  background:linear-gradient(165deg,#fbf1ec,#f1dfd6);
+  border:2px solid rgba(160,50,70,0.42);
+  position:relative;padding-top:46px;
+}
+.lector-card.tema-penultima .lector-fecha{color:#9a3448;}
+.lector-card.tema-penultima .lector-sub{color:#a64458;}
+.lector-card.tema-penultima .lector-texto{color:#3a1c20;}
+.lector-card.tema-penultima .lector-sello{border-color:rgba(150,45,65,0.55);color:rgba(140,35,58,0.82);}
+.lector-card.tema-penultima .lector-sep{color:rgba(150,45,65,0.6);}
+.lector-card.tema-penultima .lector-sep::before,.lector-card.tema-penultima .lector-sep::after{background:rgba(150,45,65,0.28);}
+.lector-card.tema-penultima .lector-cerrar{background:rgba(150,45,65,0.08);border-color:rgba(150,45,65,0.3);color:#3a1c20;}
+.lector-card.tema-penultima .lector-p:first-child{text-align:center;font-style:italic;font-size:1.08em;color:#7a2434;}
 </style>
 </head>
 <body>
@@ -380,10 +398,10 @@ var CARTAS = [
   {
     "fecha_iso": "2026-12-02T00:00:00-04:00",
     "fecha_label": "2 de Diciembre",
-    "subtitulo": "Bratislava",
+    "subtitulo": "Penúltima carta — ya casi 💙",
     "especial": false,
-    "texto": "Esta carta todavía no está escrita — la estamos preparando con mucho cariño. Volvé a abrirla pronto 💙",
-    "tema": "bratislava"
+    "texto": "El amor de mi vida se llama Ximena Morales Ugarte, y quiero formar una familia con ella y amarla hasta la eternidad.\n\nQué hermoso se siente que me ames tanto, qué bonito es que me extrañes tanto, qué lindo es vivir a tu lado y saber que tengo una mujer, mi mujer, que me espera tanto. Sos tan romántica: conquistás todos los días mi corazón con tu sonrisa, tu risa, tus ideas, tus dramas, tus enojos y tu forma de celarme. Me hacés sentir que soy tu príncipe, que me esperás cada día para que te conquiste, pero vos ya me atrapaste antes de que yo lo hiciera.\n\nEsta es la penúltima carta antes de que vuelvas. Te he esperado tanto, pero tanto, añorándote todos los días, extrañando tanto tu calor. Te espero todos los días: cada mañana, cada tarde, cada noche. Anhelo sentir tu aroma y poder respirar el mismo aire que respirás vos.\n\nLlegar a tu casa, esperar a que te alistes, verte contenta al verme tras la reja y que me digas \"hola, gordito\"; abrazarte, besarte, y que me digas que no tanto porque te voy a desmaquillar y aun así te dejes besar como si no hubiera un mañana: son de las cosas que más extraño. La delicadeza de cada paso de mi novia es tan hermosa como ver a un ángel tocar el suelo con tanta dulzura.\n\nVer tus ojos de cerca, comerte el cuello a besos y saborearte es algo que extraño muchísimo. Después de tanta pasión, mirarte frente a frente y charlar de lo que tenemos en el corazón y, luego de una profunda charla, comer; verte saborear, cómo me mirás al comer y cómo me atendés, es una de mis pasiones favoritas.\n\nVerte de frente y tenerte abrazada en mi pecho mientras te acaricio y te dormís es mi lugar favorito. Estar a tu lado es mi momento especial favorito, mi persona favorita, mi paisaje favorito, mi postre favorito, mi fantasía favorita, mi mujer favorita. Todo lo tiene mi novia: es completamente un sueño ❤️\n\nEstoy completamente orgulloso de tu crecimiento: de cómo fuiste retomando aquello que te apasiona, como es el baile; de que hayas experimentado la Navidad europea y sentido ese espíritu; de que hayas podido bailar en un nuevo país y destacado tanto. No te diste cuenta, pero cada vez sos más valiente para andar de noche afuera de Bratislava. Mi bailarina favorita, sos tan perfecta, tenés tantos dones, mi amorcito, bella, preciosa. Me seducís, me dejás babeando siempre, mi amor; sos mi debilidad, mi gran debilidad.\n\nTenerte todo el día, charlando conmigo, compartiendo tu rutina, verte desde que despierto hasta que me duermo, es la mejor experiencia de mi vida. Gracias, mi amor, muchas gracias por compartirme cada compra, cada modelaje de ropa que me hacés, cada outfit, cada dolencia, cada pena, cada alegría. Mi vida es toda tuya; yo no quiero una vida lejos de vos. Te amo con todo mi ser, infinitamente ❤️",
+    "tema": "penultima"
   },
   {
     "fecha_iso": "2026-12-09T00:00:00-04:00",
@@ -437,6 +455,13 @@ var TEMAS = {
     bottom: '📸 ✦ 🌅 ✦ 🎓 ✦ 🌙',
     sello: 'FALTAN<br>2 CARTAS 💌',
     sep: '✦'
+  },
+  penultima: {
+    icono: '💃',
+    top: ['🎄','💃','🤍','✈️'],
+    bottom: '🎄 ✦ 💃 ✦ 🤍 ✦ ✈️',
+    sello: 'PENÚLTIMA<br>CARTA ✉️',
+    sep: '❄️'
   }
 };
 
