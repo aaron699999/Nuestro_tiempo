@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Nuestros momentos 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;color:#1d3552;background:linear-gradient(180deg,#eaf4ff 0%,#ffffff 40%,#e4f0fb 100%);background-attachment:fixed;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.volver{display:inline-block;font-weight:800;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#3d78b0;text-decoration:none;padding:6px 2px}
+.intro{text-align:center;padding:18px 10px 8px}
+.intro h1{font-family:'Pacifico',cursive;font-weight:400;font-size:1.7rem;color:#3d78b0;margin-bottom:12px}
+.intro p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.3rem;line-height:1.55;color:#1d3552;max-width:420px;margin:0 auto}
+.intro .cuenta{margin-top:12px;font-weight:700;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:#6a9bc9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;max-width:520px;margin:18px auto 0}
+.pol{background:#fff;padding:7px 7px 24px;border-radius:4px;box-shadow:0 6px 16px rgba(40,90,160,0.2);cursor:pointer;transform:rotate(var(--r,0deg));opacity:0;transition:opacity 0.6s ease,transform 0.25s ease}
+.pol.vista{opacity:1}
+.pol:active{transform:rotate(0deg) scale(0.97)}
+.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%;border-radius:2px;background:#dbe9f7}
+.pol span{display:block;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:0.8rem;color:#6a9bc9;margin-top:5px;min-height:1em}
+#lb{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:rgba(5,12,28,0.94);display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}
+#lbImg{max-width:100%;max-height:calc(100% - 120px);object-fit:contain;border-radius:6px;transition:opacity 0.2s}
+#lbTxt{color:#cfe3fb;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;min-height:1.4em;margin-top:12px;padding:0 20px;text-align:center}
+#lbN{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:18px;color:#9fc2e8;font-weight:800;font-size:0.65rem;letter-spacing:0.18em}
+.lbBtn{position:absolute;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#fff;border-radius:50%;width:44px;height:44px;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#lbX{top:calc(env(safe-area-inset-top,0px) + 8px);right:14px}
+#lbP{left:8px;top:50%;margin-top:-22px}
+#lbS{right:8px;top:50%;margin-top:-22px}
+
+.musica{max-width:520px;margin:18px auto 0;background:#fff;border-radius:16px;padding:14px 14px 10px;box-shadow:0 8px 22px rgba(40,90,160,0.18);border:1px solid rgba(70,130,200,0.25)}
+.musica h2{font-family:'Pacifico',cursive;font-weight:400;font-size:1.15rem;color:#3d78b0;text-align:center;margin-bottom:10px}
+#reproductor{width:100%;height:152px;border:0;border-radius:12px;display:block;background:#eaf4ff}
+.temas{list-style:none;margin-top:8px}
+.tema{display:flex;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid rgba(70,130,200,0.15);cursor:pointer}
+.tema:first-child{border-top:0}
+.tema .n{width:22px;font-weight:800;font-size:0.7rem;color:#6a9bc9;text-align:center}
+.tema .tx{flex:1;min-width:0}
+.tema .t{display:block;font-weight:800;font-size:0.88rem;color:#1d3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tema .a{display:block;font-weight:600;font-size:0.68rem;color:#6a9bc9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tema .f{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:0.85rem;color:#3d78b0;margin-top:2px}
+.tema .p{font-size:0.9rem;color:#3d78b0}
+.tema.on{background:linear-gradient(90deg,rgba(90,160,224,0.14),rgba(90,160,224,0));border-radius:10px}
+.tema.on .t{color:#2a5fa8}
+.musica-pie{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:8px 4px 2px;border-top:1px solid rgba(70,130,200,0.15)}
+.musica-pie a,.musica-pie button{font-family:'Nunito',sans-serif;font-weight:800;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#3d78b0;background:none;border:0;text-decoration:none;cursor:pointer;padding:6px 2px}
+.nota{font-weight:600;font-size:0.6rem;color:#8aaed0;text-align:center;margin-top:4px;line-height:1.4}
+</style>
+</head>
+<body>
+<a class="volver" href="index.html#menu">← Volver</a>
+<div class="intro">
+  <h1>Nuestros momentos</h1>
+  <p>Algunos de los momentos más felices en foto desde el 20 de noviembre. ¡Qué espectacular es poder verte sonreír! ❤️</p>
+  <div class="cuenta" id="cuenta"></div>
+</div>
+<div class="musica">
+  <h2>🎵 Nuestra banda sonora</h2>
+  <iframe id="reproductor" title="Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="" ></iframe>
+  <ul class="temas" id="temas"></ul>
+  <div class="musica-pie">
+    <button id="btnSig" type="button">Siguiente ▶</button>
+    <a id="lnkSpotify" href="#" target="_blank" rel="noopener">Abrir en Spotify · ver letra</a>
+  </div>
+  <div class="nota">Toca ▶ en el reproductor para escuchar. Con Spotify abierto en tu celular suena completa.</div>
+</div>
+<div class="grid" id="grid"></div>
+
+<div id="lb">
+  <div id="lbN"></div>
+  <div class="lbBtn" id="lbX">✕</div>
+  <div class="lbBtn" id="lbP">‹</div>
+  <div class="lbBtn" id="lbS">›</div>
+  <img id="lbImg" alt="">
+  <div id="lbTxt"></div>
+</div>
+
+<script>
+var TOTAL = 58;
+// Frases por foto (opcional): CAPTIONS[3] = "Ese día…";
+var CAPTIONS = {};
+var actual = 0;
+
+
+var TEMAS = [
+  {id:'4PHX6bpHDxiR9RGzAKWcyk', t:'Cuando Me Enamoro', a:'Enrique Iglesias, Juan Luis Guerra 4.40'},
+  {id:'37miw1ff4zH0LDuFrBvZ4i', t:'Sabes', a:'Reik'},
+  {id:'2JBs412fpVUuzIaIp3CyIs', t:'Bendita Tu Luz', a:'Maná, Juan Luis Guerra 4.40'},
+  {id:'5fF0fb0VFihGDHFshDLi2Z', t:'Mi Bendición', a:'Juan Luis Guerra 4.40'},
+  {id:'0LpEr3qpmDQ1gEabnsQlGC', t:'La Distancia', a:'Manuel Medrano'},
+  {id:'6aommJFM8i3iT4inKuDSXh', t:'Chachachá', a:'Jósean Log'},
+  {id:'5BY0p2EH4EznNZ0MFD9mjt', t:'Me Enamora', a:'Juanes'}
+];
+// Frase tuya por canción (opcional): FRASES[0] = "Esta es la canción que…";
+var FRASES = {};
+var temaActual = 0;
+
+function elegirTema(i){
+  if(i < 0 || i >= TEMAS.length) i = 0;
+  temaActual = i;
+  var T = TEMAS[i];
+  document.getElementById('reproductor').src = 'https://open.spotify.com/embed/track/' + T.id + '?utm_source=generator&theme=0';
+  document.getElementById('lnkSpotify').href = 'https://open.spotify.com/track/' + T.id;
+  var filas = document.querySelectorAll('#temas .tema');
+  for(var k = 0; k < filas.length; k++){
+    filas[k].className = 'tema' + (k === i ? ' on' : '');
+  }
+}
+(function(){
+  var ul = document.getElementById('temas'), h = '';
+  for(var i = 0; i < TEMAS.length; i++){
+    h += '<li class="tema" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="tx"><span class="t">'+TEMAS[i].t+'</span><span class="a">'+TEMAS[i].a+'</span>'
+      + (FRASES[i] ? '<span class="f">'+FRASES[i]+'</span>' : '') + '</span><span class="p">▶</span></li>';
+  }
+  ul.innerHTML = h;
+  var li = ul.querySelectorAll('.tema');
+  for(var k = 0; k < li.length; k++){
+    li[k].addEventListener('click', function(){ elegirTema(parseInt(this.getAttribute('data-i'), 10)); });
+  }
+  document.getElementById('btnSig').addEventListener('click', function(){ elegirTema((temaActual + 1) % TEMAS.length); });
+  elegirTema(0);
+})();
+
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+(function construir(){
+  var g = document.getElementById('grid');
+  var html = '';
+  for(var i = 1; i <= TOTAL; i++){
+    var r = ((i * 37) % 7 - 3) * 0.7;
+    html += '<div class="pol" style="--r:'+r+'deg" data-i="'+i+'">'
+          + '<img loading="lazy" src="fotos/t'+pad(i)+'.jpg" alt="">'
+          + '<span>'+(CAPTIONS[i] || '')+'</span></div>';
+  }
+  g.innerHTML = html;
+  document.getElementById('cuenta').textContent = TOTAL + ' fotos 💙';
+  var tarjetas = g.querySelectorAll('.pol');
+  for(var k = 0; k < tarjetas.length; k++){
+    tarjetas[k].addEventListener('click', function(){ abrir(parseInt(this.getAttribute('data-i'), 10)); });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vista'); io.unobserve(e.target); } });
+    }, {rootMargin:'80px'});
+    for(var j = 0; j < tarjetas.length; j++) io.observe(tarjetas[j]);
+  } else {
+    for(var m = 0; m < tarjetas.length; m++) tarjetas[m].classList.add('vista');
+  }
+})();
+
+function mostrar(i){
+  if(i < 1) i = TOTAL;
+  if(i > TOTAL) i = 1;
+  actual = i;
+  var img = document.getElementById('lbImg');
+  img.style.opacity = 0.2;
+  img.onload = function(){ img.style.opacity = 1; };
+  img.src = 'fotos/f' + pad(i) + '.jpg';
+  document.getElementById('lbN').textContent = i + ' / ' + TOTAL;
+  document.getElementById('lbTxt').textContent = CAPTIONS[i] || '';
+  // precargar la siguiente
+  var nx = new Image(); nx.src = 'fotos/f' + pad(i >= TOTAL ? 1 : i + 1) + '.jpg';
+}
+function abrir(i){ document.getElementById('lb').classList.add('on'); mostrar(i); }
+function cerrar(){ document.getElementById('lb').classList.remove('on'); }
+
+document.getElementById('lbX').addEventListener('click', cerrar);
+document.getElementById('lbP').addEventListener('click', function(e){ e.stopPropagation(); mostrar(actual - 1); });
+document.getElementById('lbS').addEventListener('click', function(e){ e.stopPropagation(); mostrar(actual + 1); });
+(function(){
+  var lb = document.getElementById('lb'), x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>

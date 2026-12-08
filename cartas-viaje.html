@@ -318,6 +318,100 @@ canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .lector-card.tema-penultima .lector-sep::before,.lector-card.tema-penultima .lector-sep::after{background:rgba(150,45,65,0.28);}
 .lector-card.tema-penultima .lector-cerrar{background:rgba(150,45,65,0.08);border-color:rgba(150,45,65,0.3);color:#3a1c20;}
 .lector-card.tema-penultima .lector-p:first-child{text-align:center;font-style:italic;font-size:1.08em;color:#7a2434;}
+
+/* ══ TEMA FINAL: carta sellada + vuelo (celeste y blanco) ══ */
+@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulsoSello{0%,100%{box-shadow:0 0 0 0 rgba(90,160,230,0.55),0 6px 18px rgba(40,90,160,0.4)}50%{box-shadow:0 0 0 14px rgba(90,160,230,0),0 6px 18px rgba(40,90,160,0.4)}}
+@keyframes romperSello{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-8deg)}100%{transform:scale(2.4) rotate(14deg);opacity:0}}
+@keyframes vueloAvion{0%{left:24%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:70%;opacity:0}}
+.carta-item.tema-final{background:rgba(140,200,255,0.1);border:1.5px solid rgba(150,205,255,0.5);animation:brilloOro 2.6s ease-in-out infinite;}
+.carta-item.tema-final .carta-fecha{color:#b9dcff;}
+.lector-card.tema-final{
+  background:linear-gradient(165deg,#ffffff,#e4f0fb);
+  border:2px solid rgba(110,170,225,0.6);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(140,200,255,0.3);
+  position:relative;padding-top:46px;
+}
+.lector-card.tema-final .lector-fecha{color:#3d78b0;}
+.lector-card.tema-final .lector-sub{color:#4a85bb;}
+.lector-card.tema-final .lector-texto{color:#1d3552;}
+.lector-card.tema-final .lector-sello{border-color:rgba(60,120,190,0.6);color:rgba(45,105,175,0.85);}
+.lector-card.tema-final .lector-sep::before,.lector-card.tema-final .lector-sep::after{background:rgba(70,130,200,0.3);}
+.lector-card.tema-final .lector-cerrar{background:rgba(60,120,190,0.1);border-color:rgba(60,120,190,0.34);color:#1d3552;}
+.lector-vuelo{position:relative;height:36px;margin:8px 0 16px;}
+.lector-vuelo:empty{display:none;}
+.vuelo-a,.vuelo-b{position:absolute;top:11px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.5rem;letter-spacing:0.12em;color:#3d78b0;}
+.vuelo-a{left:0;}.vuelo-b{right:0;}
+.vuelo-linea{position:absolute;left:24%;right:24%;top:17px;border-top:2px dotted rgba(70,130,200,0.5);}
+.vuelo-avion{position:absolute;top:4px;left:24%;font-size:1.2rem;animation:vueloAvion 4.5s ease-in-out infinite;}
+.lector-sellado{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px;}
+.lector-sellado:empty{display:none;}
+.seal-btn{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe0ff,#5aa0e0 55%,#2f6fb5);display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer;animation:pulsoSello 2s ease-in-out infinite;}
+.seal-btn.roto{animation:romperSello 0.7s ease forwards;pointer-events:none;}
+.seal-hint{font-family:'Nunito',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:#3d78b0;opacity:0.85;}
+.lector-card.sellada .lector-texto,.lector-card.sellada .lector-deco-bottom{display:none;}
+.lector-card.revelada .lector-p,.lector-card.revelada .lector-sep{animation:aparecer 0.9s ease both;}
+
+/* ══ TARJETA DE EMBARQUE (carta final) ══ */
+@keyframes pulsoPase{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes paseAvion{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 20px);opacity:0}}
+@keyframes estampar{0%{transform:translate(-50%,-50%) rotate(-14deg) scale(2.6);opacity:0}60%{transform:translate(-50%,-50%) rotate(-14deg) scale(0.94);opacity:1}100%{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
+@keyframes pasePartir{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-46px) scale(0.95);opacity:0}}
+.pase{position:relative;width:100%;background:#fff;border:1.5px solid rgba(70,130,200,0.5);border-radius:14px;box-shadow:0 8px 22px rgba(40,90,160,0.22);cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;color:#1d3552;animation:aparecer 0.8s ease both,pulsoPase 2.6s ease-in-out 0.8s infinite;}
+.pase.roto{animation:pasePartir 0.6s ease 1.15s forwards;pointer-events:none;}
+.pase-top{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,#3d78b0,#5aa0e0);color:#fff;font-weight:800;font-size:0.54rem;letter-spacing:0.15em;text-transform:uppercase;}
+.pase-ruta{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;}
+.pase-ciudad{display:flex;flex-direction:column;align-items:center;min-width:54px;}
+.pase-cod{font-weight:900;font-size:1.7rem;line-height:1;letter-spacing:0.04em;color:#1d3552;}
+.pase-nom{font-weight:700;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:#4a85bb;margin-top:3px;}
+.pase-trayecto{position:relative;flex:1;height:24px;}
+.pase-trayecto::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px dotted rgba(70,130,200,0.55);}
+.pase-avion{position:absolute;top:1px;left:0;font-size:1.1rem;animation:paseAvion 4.5s ease-in-out infinite;}
+.pase-campos{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;padding:10px 14px 14px;}
+.pase-campo.ancho{grid-column:1 / -1;}
+.pase-lbl{display:block;font-weight:700;font-size:0.46rem;letter-spacing:0.16em;text-transform:uppercase;color:#6a9bc9;}
+.pase-val{display:block;font-weight:800;font-size:0.8rem;letter-spacing:0.03em;color:#1d3552;margin-top:1px;}
+.pase-corte{position:relative;border-top:2px dashed rgba(70,130,200,0.42);}
+.pase-corte::before,.pase-corte::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:#edf4fb;border:1.5px solid rgba(70,130,200,0.5);}
+.pase-corte::before{left:-10px;clip-path:inset(0 0 0 50%);}
+.pase-corte::after{right:-10px;clip-path:inset(0 50% 0 0);}
+.pase-talon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 12px;}
+.pase-barras{height:30px;flex:1;background:repeating-linear-gradient(90deg,#1d3552 0 2px,transparent 2px 4px,#1d3552 4px 5px,transparent 5px 8px,#1d3552 8px 11px,transparent 11px 13px);opacity:0.85;border-radius:2px;}
+.pase-destino{font-weight:800;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:#3d78b0;text-align:right;line-height:1.5;}
+.pase-estampa{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-14deg) scale(2.6);opacity:0;pointer-events:none;border:3px double #2a5fa8;border-radius:10px;padding:8px 14px;background:rgba(255,255,255,0.78);color:#2a5fa8;font-weight:900;font-size:0.95rem;letter-spacing:0.12em;text-align:center;line-height:1.3;white-space:nowrap;}
+.pase-estampa small{display:block;font-size:0.55rem;letter-spacing:0.2em;font-weight:800;}
+.pase.roto .pase-estampa{animation:estampar 0.5s ease 0.05s forwards;}
+
+/* ══ ANIMACIÓN DE LLEGADA (carta final) ══ */
+@keyframes llegadaIn{from{opacity:0}to{opacity:1}}
+@keyframes llegadaOut{from{opacity:1}to{opacity:0}}
+@keyframes amanecer{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes titilar{0%,100%{opacity:0.25}50%{opacity:1}}
+@keyframes apagarEstrellas{from{opacity:1}to{opacity:0}}
+@keyframes subirTxt{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes saleSol{from{transform:translateX(-50%) translateY(120px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.llegada{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3000;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#040a1c 0%,#0f2a66 30%,#3f7fc8 58%,#bcdcff 82%,#ffffff 100%);
+  background-size:100% 320%;background-position:0 0;
+  animation:llegadaIn 0.6s ease both,amanecer 9s ease-in-out 0.2s forwards;}
+.llegada.fuera{animation:llegadaOut 0.7s ease forwards;pointer-events:none;}
+.llegada-estrellas{position:absolute;left:0;top:0;right:0;bottom:0;animation:apagarEstrellas 3s ease 5.5s forwards;}
+.llegada-estrella{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:titilar 2.2s ease-in-out infinite;}
+.llegada svg{position:absolute;left:0;top:0;width:100%;height:100%;}
+.llegada-avion{position:absolute;left:0;top:0;font-size:2.3rem;line-height:1;will-change:transform;}
+.llegada-lugar{position:absolute;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.62rem;letter-spacing:0.18em;color:#fff;text-transform:uppercase;opacity:0;animation:subirTxt 1s ease 0.5s forwards;text-shadow:0 1px 8px rgba(0,0,0,0.5);}
+.llegada-lugar.fin{animation-delay:3.4s;}
+.llegada-lugar.parada{font-size:0.5rem;}
+@keyframes aparecerPunto{from{opacity:0;transform:scale(0.2)}to{opacity:1;transform:scale(1)}}
+.llegada-parada{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.9);opacity:0;animation:aparecerPunto 0.5s ease forwards;}
+.llegada-sol{position:absolute;left:50%;bottom:-10px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0%,#ffe08a 45%,rgba(255,224,138,0) 72%);opacity:0;animation:saleSol 3.5s ease 5.2s forwards;}
+.llegada-txt{position:absolute;left:0;right:0;text-align:center;padding:0 24px;font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#fff;text-shadow:0 2px 14px rgba(10,30,80,0.55);opacity:0;}
+.llegada-txt.t1{top:40%;font-size:1.25rem;animation:subirTxt 1s ease 5.0s forwards;}
+.llegada-txt.t2{top:49%;font-size:1.9rem;font-weight:700;animation:subirTxt 1.2s ease 6.0s forwards;}
+.llegada-skip{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.55);}
+.lector-album{display:flex;justify-content:center;margin:16px 0 14px;}
+.lector-album:empty{display:none;}
+.btn-album{display:inline-block;text-decoration:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#3d78b0,#5aa0e0);padding:12px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(40,90,160,0.3);}
 </style>
 </head>
 <body>
@@ -339,8 +433,11 @@ canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
     <div class="lector-ruta" id="lectorRuta"></div>
     <div class="lector-fecha" id="lectorFecha"></div>
     <div class="lector-sub" id="lectorSub"></div>
+    <div class="lector-vuelo" id="lectorVuelo"></div>
+    <div class="lector-sellado" id="lectorSellado"></div>
     <div class="lector-texto" id="lectorTexto"></div>
     <div class="lector-deco-bottom" id="lectorDecoBottom"></div>
+    <div class="lector-album" id="lectorAlbum"></div>
     <button class="lector-cerrar" onclick="cerrarLector()">Cerrar</button>
   </div>
 </div>
@@ -408,7 +505,8 @@ var CARTAS = [
     "fecha_label": "9 de Diciembre",
     "subtitulo": "Tu última semana — casi en casa",
     "especial": false,
-    "texto": "Esta carta todavía no está escrita — la estamos preparando con mucho cariño. Volvé a abrirla pronto 💙"
+    "texto": "No sé cómo empezar a escribir esta carta, así que simplemente voy a dejar que fluya.\n\nSolo puedo decirte: muchas gracias por permitirme acompañarte en esta aventura. Hay tantas cosas con las que me quedo, y sé que marcaron mi vida. Si mañana me tocara morir, moriría en paz, porque aprendí lo que es amar, y amé al amor de mi vida.\n\nGracias, amorcito. Ha sido un viaje larguísimo: aprender a sobrellevar nuestros horarios, a coordinar las horas para llamarnos y charlar, y a buscarnos en los momentos de discusión y desentendimiento porque estábamos lejos. Superar peleas y momentos difíciles sin afecto físico fue todo un reto; no solo para mí, sobre todo para vos.\n\nFuiste muy valiente. Desde que pisaste España lo hiciste todo sola: aprendiste a andar en metro y por la calle, saliste de compras, entraste a tiendas nuevas y te probaste ropa sin que nadie te mirara, te juzgara ni te pusiera freno. Tu alimentación se desordenó un poco en esos días, pero dentro de todo estuviste muy bien. Después te animaste a ir sola a un aeropuerto internacional nuevo, a ubicarte para tomar el avión a Ámsterdam, sin nadie que te guiara, te acompañara o te ayudara con el equipaje.\n\nAl llegar a Viena tuviste un problema de equipaje y también lo resolviste sola, después de muchas horas despierta y totalmente cansada. Seguiste hasta Bratislava, donde por fin tuviste ayuda y pudiste descansar, aunque te costó un poco el trayecto de Viena a Bratislava. Hasta ese momento ya habías hecho muchísimas cosas sola, hablando con gente para pedir ayuda. Dios te acompañó en todos esos momentos: nadie te rechazó la mano, todos te ayudaron, y al llegar a Bratislava te ayudaron a llegar hasta tu residencia.\n\nHiciste nuevos amigos, Deyvid y Romana. Fuiste por primera vez a un mall a comprar víveres en otro país y volviste a descansar, súper cansada. Empezaste a dormir sola en tu residencia, con un frigobar pequeño, una jarra eléctrica, una sola ducha y sin tendedero, con cocina y lavandería compartidas: algo que mi novia nunca antes había vivido. Y fuiste muy valiente también al salir con desconocidos y hacer nuevos amigos.\n\nFuiste sola a la universidad, averiguaste, charlaste, entendiste todo por tu cuenta. Saliste a conocer Bratislava totalmente sola. Al principio te costaba salir de noche, solo salías de día y tampoco salías mucho. Aun así fuiste capaz y valiente de salir, aunque estabas muy triste por estar sola y por no tener amigos, porque no fue como lo habías pensado. Me alegré muchísimo cuando empezaste a salir sola y fuiste a misa en inglés.\n\nEstoy demasiado orgulloso de este viaje. Cuando nos distanciamos estabas sola y afrontaste todo sola: ibas de compras cada semana, te compraste una sartén, te cocinabas, te preparabas el desayuno y el almuerzo, pedías comida. Pensabas por vos misma. Creciste muchísimo: la Ximena que conocí ahora es otra Ximena, una totalmente diferente, porque ya conoció el mundo y la independencia total. Tuviste muchos bajones por la soledad y aun así te levantaste, mi mujer maravillosa, y mirá cuánto creciste.\n\nPerdón si fallé y te dejé sola algunos días. Si tuviera que repetirlo todo, lo haría; solo corregiría mis malos comportamientos para disfrutar más con mi novia. Y lo único que cambiaría sería renunciar a mi trabajo para estar todo el día acompañándote, jajaja.\n\nEn este viaje descubrí un ser hermoso: muy vulnerable, muy inteligente, muy sensible. Entre vos y yo había muchos kilómetros de distancia y una pantalla, y aun así pude apreciar tu alma desnuda. Qué hermosa decisión fue arreglarme con vos y decirte «¿Querés ser mi novia?»: la mejor frase de mi vida. Creo que me extendí un poco con esta carta, pero tengo que decirte que estoy muy orgulloso de que les hayas demostrado a esos eslovacos lo capaz que sos: con tu dominio de la arquitectura los dejaste con la boca abierta y te metieron en un concurso. Estoy súper orgulloso de todo lo que lograste y de todo lo que hemos crecido juntos.\n\nGracias por comprender y conocer mi corazón, y perdón por las veces que fallé. Estoy muy feliz de haberte conocido y de haberte visto en este viaje, de que te hayas mostrado vulnerable. Yo también te mostré toda mi rutina: conociste mi intimidad, mi cuarto, sabés a qué hora voy al baño, conocés mis caras y mis gestos. Nos falta mucho por conocernos, pero yo sí quiero casarme con vos. Aunque mañana llegue a dudar de la relación (sé que dudar es normal), eso no me va a alejar de mi mayor deseo: amarte hasta la eternidad.\n\nNunca pensé que cantaría tanto, todas las noches y todas las mañanas, que haría tantos poemas y tantas cartas, un PowerPoint de fotos, que buscaría la forma de mandarte comida. Perdón por no haberte dado más detalles; realmente no pude. Siempre te di todo lo que tengo y todo lo que soy, y nunca me arrepentí de eso. Me hubiera encantado regalarte más cosas, pero solo Dios sabe lo que pasó, y Él sabe que siempre te entregué todo.\n\nMe sigue pareciendo increíble todo lo que aprendimos y compartimos. Se me volvió una necesidad enorme verte antes de trabajar, sentir tus besos y tu cariño, hablar con vos en el micro, tenerte conmigo 24/7. Quisiera que mantengamos muchas cosas de esta rutina y que la hagamos todavía mejor. Solo me queda decirte: muchas gracias por este viaje espectacular tuyo, que me permitiste ver de cerca y del que me hiciste copartícipe de tu sueño.\n\nAhora solo toca esperarte ansiosamente, hasta que llegues a mis brazos una vez más: sentir nuestro aroma, nuestro calor, el abrazo, mirarnos a los ojos y sentir nuestros latidos. Fue un viaje de autodescubrimiento y de profundizar en esta relación tan hermosa que tenemos. Te amo tanto, pero inmensamente. Solcito, por favor, volvé rápido a mí: ya faltan solo días y te voy a esperar con muchísima ansia y anhelo de sentirte cerca otra vez.\n\nGracias, mi amor, por todo tu amor, por tu compañía, por ser mi consejera y mi mejor amiga, por hacer felices mis días. Siempre me vas a tener, fielmente, todos los días, porque quiero entregarte mi amor cada día, cada hora, cada minuto y cada segundo.\n\nNunca, pero nunca más te alejes tanto de mí, por favor, vidita.\n\nHasta donde Dios nos lleve.\n\nMua ❤️",
+    "tema": "final"
   }
 ];
 
@@ -462,10 +560,22 @@ var TEMAS = {
     bottom: '🎄 ✦ 💃 ✦ 🤍 ✦ ✈️',
     sello: 'PENÚLTIMA<br>CARTA ✉️',
     sep: '❄️'
+  },
+  final: {
+    icono: '💌',
+    top: ['🏡','✈️','💙','🎉'],
+    bottom: '🏡 ✦ ✈️ ✦ 💙 ✦ 🎉',
+    sello: 'ÚLTIMA<br>CARTA 💙',
+    sep: '💙',
+    sellada: true,
+    embarque: true,
+    album: true,
+    confeti: ['💙','✨','💕','🌟','🎉','💖']
   }
 };
 
 var VISTA_PREVIA = (typeof location !== 'undefined') && /[?&]previa=1/.test(location.search);
+var ULTIMO_TEMA = null;
 
 function renderTimeline(){
   var cont = document.getElementById('timeline');
@@ -506,7 +616,7 @@ function abrirCarta(idx){
   var c = CARTAS[idx];
   var tema = (c.tema && TEMAS[c.tema]) ? TEMAS[c.tema] : null;
   var card = document.getElementById('lectorCard');
-  card.className = 'lector-card' + (tema ? ' tema-' + c.tema : '');
+  card.className = 'lector-card' + (tema ? ' tema-' + c.tema : '') + ((tema && tema.sellada) ? ' sellada' : '');
   document.getElementById('lectorFecha').textContent = c.fecha_label;
   document.getElementById('lectorSub').textContent = c.subtitulo;
   var cuerpo = document.getElementById('lectorTexto');
@@ -516,11 +626,13 @@ function abrirCarta(idx){
       if(i > 0){
         var sp = document.createElement('div');
         sp.className = 'lector-sep';
+        sp.style.animationDelay = (i*0.28)+'s';
         sp.textContent = tema.sep;
         cuerpo.appendChild(sp);
       }
       var pp = document.createElement('p');
       pp.className = 'lector-p';
+      pp.style.animationDelay = (i*0.28)+'s';
       pp.textContent = par;
       cuerpo.appendChild(pp);
     });
@@ -532,12 +644,131 @@ function abrirCarta(idx){
   document.getElementById('lectorDecoTop').textContent = tema ? tema.top.join('  ') : '';
   document.getElementById('lectorDecoBottom').textContent = tema ? tema.bottom : '';
   card.scrollTop = 0;
-  if(tema && tema.confeti) lanzarConfeti(tema.confeti, 28);
+  ULTIMO_TEMA = tema;
+  document.getElementById('lectorVuelo').innerHTML = (tema && tema.vuelo) ? tema.vuelo : '';
+  document.getElementById('lectorAlbum').innerHTML = '';
+  document.getElementById('lectorSellado').innerHTML = (tema && tema.sellada)
+    ? ((tema.embarque)
+        ? '<div class="pase" id="sealBtn" onclick="romperSello()">'+'<div class="pase-top"><span>Tarjeta de embarque</span><span>💙 Primera clase</span></div>'+'<div class="pase-ruta"><div class="pase-ciudad"><span class="pase-cod">BTS</span><span class="pase-nom">Bratislava</span></div>'+'<div class="pase-trayecto"><span class="pase-avion">✈️</span></div>'+'<div class="pase-ciudad"><span class="pase-cod">VVI</span><span class="pase-nom">Santa Cruz</span></div></div>'+'<div class="pase-campos"><div class="pase-campo ancho"><span class="pase-lbl">Pasajera</span><span class="pase-val">MORALES UGARTE / XIMENA</span></div>'+'<div class="pase-campo"><span class="pase-lbl">Salida</span><span class="pase-val">12 DIC · 16:00</span></div>'+'<div class="pase-campo"><span class="pase-lbl">Llegada</span><span class="pase-val">13 DIC · 21:00</span></div>'+'<div class="pase-campo"><span class="pase-lbl">Puerta</span><span class="pase-val">MIS BRAZOS</span></div>'+'<div class="pase-campo"><span class="pase-lbl">Asiento</span><span class="pase-val">MI CORAZÓN 💙</span></div>'
++'<div class="pase-campo ancho"><span class="pase-lbl">Escalas</span><span class="pase-val">VIENA · ÁMSTERDAM · MADRID</span></div></div>'+'<div class="pase-corte"></div>'+'<div class="pase-talon"><div class="pase-barras"></div><div class="pase-destino">Santa Cruz 💙<br>te espero</div></div>'+'<div class="pase-estampa">BIENVENIDA<br>A CASA<small>SANTA CRUZ · 💙</small></div>'+'</div><div class="seal-hint">toca tu boleto para abordar</div>'
+        : '<div class="seal-btn" id="sealBtn" onclick="romperSello()">💙</div><div class="seal-hint">toca el sello para abrir</div>')
+    : '';
+  if(tema && tema.confeti && !tema.sellada) lanzarConfeti(tema.confeti, 28);
   var ov = document.getElementById('lectorOverlay');
   ov.style.display = 'flex';
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){ ov.classList.add('visible'); });
   });
+}
+
+function romperSello(){
+  var card = document.getElementById('lectorCard');
+  var btn = document.getElementById('sealBtn');
+  if(!card || !btn || btn.className.indexOf('roto') >= 0) return;
+  var esPase = btn.className.indexOf('pase') === 0;
+  btn.className = (esPase ? 'pase' : 'seal-btn') + ' roto';
+  function revelar(){
+    card.className = card.className.replace(' sellada', '') + ' revelada';
+    document.getElementById('lectorSellado').innerHTML = '';
+    if(ULTIMO_TEMA && ULTIMO_TEMA.album){ document.getElementById('lectorAlbum').innerHTML = '<a class="btn-album" href="album.html">📸 Nuestros momentos</a>'; }
+    card.scrollTop = 0;
+    if(ULTIMO_TEMA && ULTIMO_TEMA.confeti) lanzarConfeti(ULTIMO_TEMA.confeti, 40);
+  }
+  setTimeout(function(){
+    if(esPase){ iniciarLlegada(revelar); } else { revelar(); }
+  }, esPase ? 1800 : 700);
+}
+
+var DURV = 4300;
+function iniciarLlegada(alTerminar){
+  var ov = document.createElement('div');
+  ov.className = 'llegada';
+  var W = window.innerWidth, H = window.innerHeight;
+  var est = '<div class="llegada-estrellas">';
+  for(var i=0;i<34;i++){
+    est += '<div class="llegada-estrella" style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*62)+'%;animation-delay:'+(Math.random()*2)+'s;transform:scale('+(0.6+Math.random()*1.1)+')"></div>';
+  }
+  est += '</div>';
+  var p0 = {x:-0.08*W, y:0.72*H}, p1 = {x:0.42*W, y:0.02*H}, p2 = {x:0.80*W, y:0.74*H};
+  var d = 'M'+p0.x+','+p0.y+' Q'+p1.x+','+p1.y+' '+p2.x+','+p2.y;
+  function ptQ(t){ var u=1-t; return {x:u*u*p0.x+2*u*t*p1.x+t*t*p2.x, y:u*u*p0.y+2*u*t*p1.y+t*t*p2.y}; }
+  var paradas = [['Viena',0.30,'l'],['Ámsterdam',0.52,'u'],['Madrid',0.74,'r']], pHtml = '';
+  paradas.forEach(function(pa, i){
+    var q = ptQ(pa[1]);
+    var pos = pa[2]==='l' ? 'left:'+(q.x-98)+'px;top:'+(q.y-6)+'px;width:84px;text-align:right;'
+            : pa[2]==='r' ? 'left:'+(q.x+14)+'px;top:'+(q.y-6)+'px;width:84px;text-align:left;'
+            : 'left:'+(q.x-50)+'px;top:'+(q.y-28)+'px;width:100px;text-align:center;';
+    pHtml += '<div class="llegada-parada" style="left:'+(q.x-4)+'px;top:'+(q.y-4)+'px;animation-delay:'+(0.7+DURV*pa[1]/1000)+'s"></div>'
+          +  '<div class="llegada-lugar parada" style="'+pos+'animation-delay:'+(0.7+DURV*pa[1]/1000)+'s">'+pa[0]+'</div>';
+  });
+  ov.innerHTML = est + pHtml
+    + '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path id="llegadaRuta" d="'+d+'" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"/></svg>'
+    + '<div class="llegada-lugar" style="left:14px;bottom:'+(H*0.24)+'px">Bratislava</div>'
+    + '<div class="llegada-lugar fin" style="right:14px;bottom:'+(H*0.2)+'px">Santa Cruz 💙</div>'
+    + '<div class="llegada-sol"></div>'
+    + '<div class="llegada-avion" id="llegadaAvion">✈️</div>'
+    + '<div class="llegada-txt t1">Ya aterrizaste, mi vida</div>'
+    + '<div class="llegada-txt t2">Bienvenida a casa, Ximena 💙</div>'
+    + '<div class="llegada-skip">toca para saltar</div>';
+  document.body.appendChild(ov);
+
+  var terminado = false, rafId = 0, timers = [];
+  function terminar(){
+    if(terminado) return;
+    terminado = true;
+    if(rafId) cancelAnimationFrame(rafId);
+    timers.forEach(clearTimeout);
+    ov.className = 'llegada fuera';
+    alTerminar();
+    setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 800);
+  }
+  ov.onclick = terminar;
+
+  var avion = document.getElementById('llegadaAvion');
+  var ruta = document.getElementById('llegadaRuta');
+  var DUR = DURV, T0 = null;
+  function pos(t){
+    var u = 1 - t;
+    return {
+      x: u*u*p0.x + 2*u*t*p1.x + t*t*p2.x,
+      y: u*u*p0.y + 2*u*t*p1.y + t*t*p2.y,
+      dx: 2*u*(p1.x-p0.x) + 2*t*(p2.x-p1.x),
+      dy: 2*u*(p1.y-p0.y) + 2*t*(p2.y-p1.y)
+    };
+  }
+  function paso(ts){
+    if(terminado) return;
+    if(T0 === null) T0 = ts;
+    var k = Math.min(1, (ts - T0) / DUR);
+    var t = k < 0.5 ? 2*k*k : 1 - Math.pow(-2*k+2, 2)/2;
+    var q = pos(t);
+    var ang = Math.atan2(q.dy, q.dx) * 180 / Math.PI + 45;
+    avion.style.transform = 'translate('+(q.x-18)+'px,'+(q.y-18)+'px) rotate('+ang+'deg)';
+    if(k < 1) rafId = requestAnimationFrame(paso);
+  }
+  timers.push(setTimeout(function(){ rafId = requestAnimationFrame(paso); }, 700));
+  timers.push(setTimeout(function(){ lluviaLlegada(ov, ['🌷','🌸','💙','🤍','✨','🌷']); }, 6300));
+  timers.push(setTimeout(terminar, 10200));
+}
+
+function lluviaLlegada(ov, lista){
+  for(var i=0;i<42;i++){
+    (function(k){
+      setTimeout(function(){
+        if(!ov.parentNode) return;
+        var c = document.createElement('div');
+        c.textContent = lista[Math.floor(Math.random()*lista.length)];
+        c.style.cssText = 'position:absolute;top:-30px;left:'+(Math.random()*96)+'%;font-size:'+(1.2+Math.random()*1.1)+'rem;pointer-events:none;transition:top 3.2s linear,transform 3.2s linear,opacity 3.2s linear;';
+        ov.appendChild(c);
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          c.style.top = '105%';
+          c.style.transform = 'rotate('+(Math.random()*540-270)+'deg)';
+          c.style.opacity = '0.35';
+        }); });
+        setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 3400);
+      }, k*85);
+    })(i);
+  }
 }
 
 function lanzarConfeti(lista, n){
